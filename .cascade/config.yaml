@@ -1,0 +1,40 @@
+rules:
+  - name: "Rails 8.1 Project"
+    content: |
+      This is a Rails 8.1.0.beta1 application with:
+      - PostgreSQL database
+      - Tailwind CSS for styling
+      - Hotwire (Turbo + Stimulus) for interactivity
+      - Importmap for JavaScript
+      - Solid Cache, Solid Queue, and Solid Cable
+      - Kamal for deployment
+      
+      Follow Rails conventions and best practices.
+      Use Hotwire for dynamic interactions before reaching for JavaScript.
+      Keep controllers thin, models fat.
+      Write tests for new features.
+
+  - name: "Code Style"
+    content: |
+      - Use Ruby 3.4.5 features
+      - Follow Rubocop guidelines (.rubocop.yml is configured)
+      - Use strong parameters in controllers
+      - Prefer query objects for complex queries
+      - Use service objects for complex business logic
+      - Keep views simple, move logic to helpers or decorators
+
+  - name: "Hotwire First"
+    content: |
+      Default to Hotwire for dynamic features:
+      - Use Turbo Frames for partial page updates
+      - Use Turbo Streams for real-time updates
+      - Use Stimulus controllers for minimal JavaScript interactions
+      - Only use custom JavaScript when Hotwire can't handle it
+
+  - name: "Database"
+    content: |
+      - PostgreSQL is the database
+      - Use migrations for all schema changes
+      - Add indexes for foreign keys and frequently queried columns
+      - Use database constraints where appropriate
+      - Prefer database-level validations for data integrity

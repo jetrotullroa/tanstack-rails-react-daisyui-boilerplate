@@ -1,0 +1,35 @@
+{
+  "name": "tanstack-rails-react",
+  "version": "1.0.0",
+  "author": "Jetro Tull Roa <jetrotullroa@github>",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@heroicons/react": "^2.2.0",
+    "@tanstack/react-query": "^5.59.16",
+    "@tanstack/react-router": "^1.77.3",
+    "axios": "^1.12.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@tanstack/react-query-devtools": "^5.59.16",
+    "@tanstack/router-devtools": "^1.77.3",
+    "@tanstack/router-plugin": "^1.77.3",
+    "@types/react": "^18.3.11",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.3",
+    "autoprefixer": "^10.4.20",
+    "daisyui": "^4.12.14",
+    "postcss": "^8.4.47",
+    "tailwindcss": "^3.4.14",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.20",
+    "vite-plugin-ruby": "^5.1.1"
+  }
+}
