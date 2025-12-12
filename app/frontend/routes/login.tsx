@@ -34,8 +34,10 @@ function LoginComponent() {
       await login(email, password)
       navigate({ to: '/dashboard' })
     } catch (err: any) {
-      setError(err.response?.data?.message || 'Invalid email or password')
-    } finally {
+      console.error('Login error:', err)
+      console.error('Error response:', err.response)
+      const errorMessage = err.response?.data?.message || err.response?.data?.error || 'Invalid email or password'
+      setError(errorMessage)
       setIsLoading(false)
     }
   }

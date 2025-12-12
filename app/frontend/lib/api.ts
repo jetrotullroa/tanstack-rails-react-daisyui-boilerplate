@@ -33,9 +33,15 @@ api.interceptors.response.use(
     return response
   },
   (error) => {
+    // Only redirect to login on 401 if we're not already on login/register pages
     if (error.response?.status === 401) {
-      localStorage.removeItem('authToken')
-      window.location.href = '/login'
+      const currentPath = window.location.pathname
+      const isAuthPage = currentPath === '/login' || currentPath === '/register'
+      
+      if (!isAuthPage) {
+        localStorage.removeItem('authToken')
+        window.location.href = '/login'
+      }
     }
     return Promise.reject(error)
   }
