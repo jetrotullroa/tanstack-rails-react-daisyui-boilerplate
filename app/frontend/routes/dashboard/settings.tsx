@@ -1,7 +1,6 @@
-import { createFileRoute, Navigate } from '@tanstack/react-router'
+import { createFileRoute } from '@tanstack/react-router'
 import { useState } from 'react'
 import { useAuth } from '../../contexts/AuthContext'
-import { DashboardLayout } from '../../components/layout/DashboardLayout'
 import api from '../../lib/api'
 
 export const Route = createFileRoute('/dashboard/settings')({
@@ -9,25 +8,13 @@ export const Route = createFileRoute('/dashboard/settings')({
 })
 
 function SettingsComponent() {
-  const { isAuthenticated, loading, user } = useAuth()
+  const { user } = useAuth()
   const [currentPassword, setCurrentPassword] = useState('')
   const [newPassword, setNewPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
   const [error, setError] = useState('')
   const [success, setSuccess] = useState('')
   const [isLoading, setIsLoading] = useState(false)
-
-  if (loading) {
-    return (
-      <div className="w-full min-h-screen bg-base-200 flex items-center justify-center">
-        <span className="loading loading-spinner loading-lg"></span>
-      </div>
-    )
-  }
-
-  if (!isAuthenticated) {
-    return <Navigate to="/login" />
-  }
 
   const handlePasswordChange = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -71,8 +58,7 @@ function SettingsComponent() {
   }
 
   return (
-    <DashboardLayout>
-      <div className="max-w-2xl mx-auto">
+    <div className="max-w-2xl mx-auto">
         <div className="mb-8">
           <h1 className="text-3xl sm:text-4xl font-bold mb-2">Settings</h1>
           <p className="text-base-content/70">Manage your account settings</p>
@@ -179,6 +165,5 @@ function SettingsComponent() {
           </div>
         </div>
       </div>
-    </DashboardLayout>
   )
 }

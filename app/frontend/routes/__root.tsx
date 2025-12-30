@@ -16,7 +16,7 @@ function RootComponent() {
       <div className="w-full min-h-screen">
         {!isDashboard && <Navigation />}
         <Outlet />
-        <TanStackRouterDevtools position="bottom-right" />
+        {import.meta.env.DEV && <TanStackRouterDevtools position="bottom-right" />}
       </div>
     </AuthProvider>
   )
